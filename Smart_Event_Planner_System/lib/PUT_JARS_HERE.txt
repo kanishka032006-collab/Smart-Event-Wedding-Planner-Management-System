@@ -1,0 +1,2 @@
+setup_jdbc.bat downloads the JDBC jar files into this folder.
+Manual links are in README.md, section "JDBC setup".

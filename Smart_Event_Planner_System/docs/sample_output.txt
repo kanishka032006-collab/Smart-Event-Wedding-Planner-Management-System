@@ -1,0 +1,461 @@
+SAMPLE TERMINAL OUTPUT
+Captured from a real test run (see README, 'Testing'). Dates depend on the day of the run.
+Repeated menu screens are trimmed; 'Choose an option: N' shows what was typed.
+
+======================================================================
+  SMART EVENT & WEDDING PLANNER
+======================================================================
+  1. Event Management
+  2. Customer Management
+  3. Venue Management
+  4. Service Management
+  5. Event Booking
+  6. Budget Management
+  7. Payment Management
+  8. Reports
+  0. Exit
+----------------------------------------------------------------------
+
+
+########## NEW BOOKING ##########
+Choose an option: 5
+
+Choose an option: 1
++----+--------------+------------+-------------------+---------------+
+| ID | Name         | Phone      | Email             | Address       |
++----+--------------+------------+-------------------+---------------+
+|  1 | Priya Sharma | 9876543210 | priya@example.com | MG Road, Pune |
+|  2 | Arjun Mehta  | 9123456780 |                   |               |
++----+--------------+------------+-------------------+---------------+
+Customer ID: 1
++----+----------------+-----------+------------+----------+
+| ID | Name           | Type      | Date       | Location |
++----+----------------+-----------+------------+----------+
+|  2 | Arjun Birthday | BIRTHDAY  | 2026-12-05 | TBD      |
+|  1 | Priya Wedding  | WEDDING   | 2027-02-13 | TBD      |
+|  3 | Tech Summit    | CORPORATE | 2027-02-13 | TBD      |
++----+----------------+-----------+------------+----------+
+Event ID: 1
+Booking date (YYYY-MM-DD) [2027-02-13]: 
+Venues available on 2027-02-13:
++----+--------------+----------+----------+----------------+
+| ID | Name         | Location | Capacity | Charge         |
++----+--------------+----------+----------+----------------+
+|  1 | Royal Garden | Pune     |      500 | Rs. 150,000.00 |
+|  2 | City Hall    | Mumbai   |      120 |  Rs. 50,000.00 |
++----+--------------+----------+----------+----------------+
+Venue ID: 1
+Number of guests: 300
++----+---------------------+----------------+---------------+
+| ID | Service             | Category       | Price         |
++----+---------------------+----------------+---------------+
+|  1 | Standard Catering   | Catering       | Rs. 75,000.00 |
+|  2 | Photography Package | Photography    | Rs. 30,000.00 |
+|  3 | Videography Package | Videography    | Rs. 35,000.00 |
+|  4 | Floral Decoration   | Decoration     | Rs. 40,000.00 |
+|  5 | DJ and Sound        | Music and DJ   | Rs. 20,000.00 |
+|  6 | Stage Lighting      | Lighting       | Rs. 15,000.00 |
+|  7 | Guest Transport     | Transportation | Rs. 18,000.00 |
+|  9 | Fireworks           | Other          |  Rs. 9,000.00 |
++----+---------------------+----------------+---------------+
+Add service ID (0 to finish): 1
+Quantity [1]: 2
+[SUCCESS] Standard Catering x 2 = Rs. 150,000.00
+Add service ID (0 to finish): 2
+Quantity [1]: 
+[SUCCESS] Photography Package x 1 = Rs. 30,000.00
+Add service ID (0 to finish): 99
+[ERROR] Service not found. Check the ID and try again.
+Add service ID (0 to finish): 1
+[ERROR] That service is already added.
+Add service ID (0 to finish): 5
+Quantity [1]: 
+[SUCCESS] DJ and Sound x 1 = Rs. 20,000.00
+Add service ID (0 to finish): 0
+Customer budget (Rs.): 400000
+Discount (%) [0.0]: 5
+----------------------------------------------------------------------
+Venue charge     : Rs. 150,000.00
+Services total   : Rs. 200,000.00
+Discount         : Rs. 17,500.00 (5.0%)
+Estimated total  : Rs. 332,500.00
+Budget           : Rs. 400,000.00
+Budget remaining : Rs. 67,500.00 (within budget)
+----------------------------------------------------------------------
+Confirm booking (y/n): y
+[SUCCESS] Booking confirmed. Booking ID: BK-20270213-0001
+
+======================================================================
+  BOOKING BK-20270213-0001
+======================================================================
+Booking number : 1        Status: BOOKED
+Customer       : Priya Sharma (ID 1)
+Event          : Priya Wedding [WEDDING]
+Venue / Date   : Royal Garden on 2027-02-13
+Guests         : 300
++---------------------+-----+---------------+----------------+
+| Service             | Qty | Unit price    | Amount         |
++---------------------+-----+---------------+----------------+
+| Standard Catering   |   2 | Rs. 75,000.00 | Rs. 150,000.00 |
+| Photography Package |   1 | Rs. 30,000.00 |  Rs. 30,000.00 |
+| DJ and Sound        |   1 | Rs. 20,000.00 |  Rs. 20,000.00 |
++---------------------+-----+---------------+----------------+
+Venue charge     : Rs. 150,000.00
+Services total   : Rs. 200,000.00
+Discount         : Rs. 17,500.00 (5.0%)
+Total cost       : Rs. 332,500.00
+Budget           : Rs. 400,000.00
+Budget remaining : Rs. 67,500.00 (within budget)
+Paid             : Rs. 0.00
+Pending balance  : Rs. 332,500.00
+Payment status   : UNPAID
+
+Choose an option: 0
+
+Choose an option: 0
+
+
+########## DOUBLE BOOKING IS BLOCKED ##########
+Choose an option: 5
+
+Choose an option: 1
++----+--------------+------------+-------------------+---------------+
+| ID | Name         | Phone      | Email             | Address       |
++----+--------------+------------+-------------------+---------------+
+|  1 | Priya Sharma | 9876543210 | priya@example.com | MG Road, Pune |
+|  2 | Arjun Mehta  | 9123456780 |                   |               |
++----+--------------+------------+-------------------+---------------+
+Customer ID: 2
++----+----------------+-----------+------------+--------------------+
+| ID | Name           | Type      | Date       | Location           |
++----+----------------+-----------+------------+--------------------+
+|  2 | Arjun Birthday | BIRTHDAY  | 2026-12-05 | TBD                |
+|  1 | Priya Wedding  | WEDDING   | 2027-02-13 | Royal Garden, Pune |
+|  3 | Tech Summit    | CORPORATE | 2027-02-13 | TBD                |
++----+----------------+-----------+------------+--------------------+
+Event ID: 3
+Booking date (YYYY-MM-DD) [2027-02-13]: 
+Venues available on 2027-02-13:
++----+-----------+----------+----------+---------------+
+| ID | Name      | Location | Capacity | Charge        |
++----+-----------+----------+----------+---------------+
+|  2 | City Hall | Mumbai   |      120 | Rs. 50,000.00 |
++----+-----------+----------+----------+---------------+
+Venue ID: 1
+Number of guests: 10
+[ERROR] Double booking prevented: Royal Garden is already booked on 2027-02-13.
+
+Choose an option: 0
+
+Choose an option: 0
+
+
+########## BUDGET AND DISCOUNT ##########
+Choose an option: 6
+
+Choose an option: 1
+Booking number or code: 1
+New budget (Rs.) [Rs. 400,000.00]: 450000
+Venue charge     : Rs. 150,000.00
+Services total   : Rs. 200,000.00
+Discount         : Rs. 17,500.00 (5.0%)
+Total cost       : Rs. 332,500.00
+Budget           : Rs. 450,000.00
+Budget remaining : Rs. 117,500.00 (within budget)
+Paid             : Rs. 0.00
+Pending balance  : Rs. 332,500.00
+Payment status   : UNPAID
+[SUCCESS] Budget saved.
+
+Choose an option: 2
+Booking number or code: 1
+Venue charge     : Rs. 150,000.00
+Services total   : Rs. 200,000.00
+Discount         : Rs. 17,500.00 (5.0%)
+Total cost       : Rs. 332,500.00
+Budget           : Rs. 450,000.00
+Budget remaining : Rs. 117,500.00 (within budget)
+Paid             : Rs. 0.00
+Pending balance  : Rs. 332,500.00
+Payment status   : UNPAID
+
+Choose an option: 3
+Booking number or code: 1
+Discount (%) [5.0]: 101
+[ERROR] Discount must be between 0 and 100 percent.
+Discount (%) [5.0]: 10
+Venue charge     : Rs. 150,000.00
+Services total   : Rs. 200,000.00
+Discount         : Rs. 35,000.00 (10.0%)
+Total cost       : Rs. 315,000.00
+Budget           : Rs. 450,000.00
+Budget remaining : Rs. 135,000.00 (within budget)
+Paid             : Rs. 0.00
+Pending balance  : Rs. 315,000.00
+Payment status   : UNPAID
+[SUCCESS] Discount applied.
+
+Choose an option: 1
+Booking number or code: 1
+New budget (Rs.) [Rs. 450,000.00]: -5
+[ERROR] Enter a non-negative amount such as 25000 or 25000.50.
+New budget (Rs.) [Rs. 450,000.00]: 400000
+Venue charge     : Rs. 150,000.00
+Services total   : Rs. 200,000.00
+Discount         : Rs. 35,000.00 (10.0%)
+Total cost       : Rs. 315,000.00
+Budget           : Rs. 400,000.00
+Budget remaining : Rs. 85,000.00 (within budget)
+Paid             : Rs. 0.00
+Pending balance  : Rs. 315,000.00
+Payment status   : UNPAID
+[SUCCESS] Budget saved.
+
+Choose an option: 0
+
+Choose an option: 0
+
+
+########## PAYMENTS AND RECEIPTS ##########
+Choose an option: 7
+
+Choose an option: 1
+Booking number or code: 1
+Total Rs. 315,000.00 | Paid Rs. 0.00 | Pending Rs. 315,000.00
+Amount to pay (Rs.): 0
+  1. CASH
+  2. CARD
+  3. UPI
+  4. BANK TRANSFER
+  5. CHEQUE
+Payment method: 3
+[ERROR] Payment must be greater than zero.
+
+Choose an option: 1
+Booking number or code: 1
+Total Rs. 315,000.00 | Paid Rs. 0.00 | Pending Rs. 315,000.00
+Amount to pay (Rs.): 100000
+  1. CASH
+  2. CARD
+  3. UPI
+  4. BANK TRANSFER
+  5. CHEQUE
+Payment method: 3
+[SUCCESS] Payment recorded.
+
+======================================================================
+  PAYMENT RECEIPT RCPT-000001
+======================================================================
+Date             : 2026-12-05
+Booking ID       : BK-20270213-0001
+Customer         : Priya Sharma
+Payment type     : ADVANCE (UPI)
+Amount received  : Rs. 100,000.00
+----------------------------------------------------------------------
+Booking total    : Rs. 315,000.00
+Paid to date     : Rs. 100,000.00
+Balance          : Rs. 215,000.00
+----------------------------------------------------------------------
+
+Choose an option: 1
+Booking number or code: 1
+[ERROR] An advance already exists. Use option 2.
+
+Choose an option: 2
+Booking number or code: 1
+Total Rs. 315,000.00 | Paid Rs. 100,000.00 | Pending Rs. 215,000.00
+Amount to pay (Rs.): 999999999
+  1. CASH
+  2. CARD
+  3. UPI
+  4. BANK TRANSFER
+  5. CHEQUE
+Payment method: 1
+[ERROR] Payment exceeds the pending balance of Rs. 215,000.00.
+
+Choose an option: 2
+Booking number or code: 1
+Total Rs. 315,000.00 | Paid Rs. 100,000.00 | Pending Rs. 215,000.00
+Amount to pay (Rs.): 50000
+  1. CASH
+  2. CARD
+  3. UPI
+  4. BANK TRANSFER
+  5. CHEQUE
+Payment method: 1
+[SUCCESS] Payment recorded.
+
+======================================================================
+  PAYMENT RECEIPT RCPT-000002
+======================================================================
+Date             : 2026-12-05
+Booking ID       : BK-20270213-0001
+Customer         : Priya Sharma
+Payment type     : INSTALLMENT (CASH)
+Amount received  : Rs. 50,000.00
+----------------------------------------------------------------------
+Booking total    : Rs. 315,000.00
+Paid to date     : Rs. 150,000.00
+Balance          : Rs. 165,000.00
+----------------------------------------------------------------------
+
+Choose an option: 3
+Booking number or code: 1
+Venue charge     : Rs. 150,000.00
+Services total   : Rs. 200,000.00
+Discount         : Rs. 35,000.00 (10.0%)
+Total cost       : Rs. 315,000.00
+Budget           : Rs. 400,000.00
+Budget remaining : Rs. 85,000.00 (within budget)
+Paid             : Rs. 150,000.00
+Pending balance  : Rs. 165,000.00
+Payment status   : PARTIAL
+
+Choose an option: 4
+Booking number or code: 1
++-------------+------------------+--------------+----------------+-------------+--------+------------+
+| Receipt     | Booking ID       | Customer     | Amount         | Type        | Method | Date       |
++-------------+------------------+--------------+----------------+-------------+--------+------------+
+| RCPT-000001 | BK-20270213-0001 | Priya Sharma | Rs. 100,000.00 | ADVANCE     | UPI    | 2026-12-05 |
+| RCPT-000002 | BK-20270213-0001 | Priya Sharma |  Rs. 50,000.00 | INSTALLMENT | CASH   | 2026-12-05 |
++-------------+------------------+--------------+----------------+-------------+--------+------------+
+
+Choose an option: 5
++-------------+------------------+--------------+----------------+-------------+--------+------------+
+| Receipt     | Booking ID       | Customer     | Amount         | Type        | Method | Date       |
++-------------+------------------+--------------+----------------+-------------+--------+------------+
+| RCPT-000001 | BK-20270213-0001 | Priya Sharma | Rs. 100,000.00 | ADVANCE     | UPI    | 2026-12-05 |
+| RCPT-000002 | BK-20270213-0001 | Priya Sharma |  Rs. 50,000.00 | INSTALLMENT | CASH   | 2026-12-05 |
++-------------+------------------+--------------+----------------+-------------+--------+------------+
+
+Choose an option: 6
+Receipt number (e.g. RCPT-000001): RCPT-000001
+
+======================================================================
+  PAYMENT RECEIPT RCPT-000001
+======================================================================
+Date             : 2026-12-05
+Booking ID       : BK-20270213-0001
+Customer         : Priya Sharma
+Payment type     : ADVANCE (UPI)
+Amount received  : Rs. 100,000.00
+----------------------------------------------------------------------
+Booking total    : Rs. 315,000.00
+Paid to date     : Rs. 100,000.00
+Balance          : Rs. 215,000.00
+----------------------------------------------------------------------
+
+Choose an option: 6
+Receipt number (e.g. RCPT-000001): RCPT-999999
+[ERROR] Receipt not found. Check the ID and try again.
+
+Choose an option: 2
+Booking number or code: 2
+Note: no advance recorded yet; this will be the first payment.
+Total Rs. 70,000.00 | Paid Rs. 0.00 | Pending Rs. 70,000.00
+Amount to pay (Rs.): 70000
+  1. CASH
+  2. CARD
+  3. UPI
+  4. BANK TRANSFER
+  5. CHEQUE
+Payment method: 4
+[SUCCESS] Payment recorded.
+
+======================================================================
+  PAYMENT RECEIPT RCPT-000003
+======================================================================
+Date             : 2026-12-05
+Booking ID       : BK-20261205-0002
+Customer         : Arjun Mehta
+Payment type     : FINAL (BANK TRANSFER)
+Amount received  : Rs. 70,000.00
+----------------------------------------------------------------------
+Booking total    : Rs. 70,000.00
+Paid to date     : Rs. 70,000.00
+Balance          : Rs. 0.00
+----------------------------------------------------------------------
+
+Choose an option: 2
+Booking number or code: 2
+Total Rs. 70,000.00 | Paid Rs. 70,000.00 | Pending Rs. 0.00
+[ERROR] This booking is already fully paid.
+
+Choose an option: 0
+
+Choose an option: 6
+
+Choose an option: 3
+Booking number or code: 1
+Discount (%) [10.0]: 100
+[ERROR] Discount would make the total lower than the amount already paid.
+
+Choose an option: 0
+
+Choose an option: 0
+
+
+########## REPORTS ##########
+Choose an option: 8
+
+Choose an option: 1
++----+------------------+--------------+----------------+--------------+------------+----------------+----------------+-----------+---------+
+| No | Booking ID       | Customer     | Event          | Venue        | Date       | Total          | Balance        | Status    | Payment |
++----+------------------+--------------+----------------+--------------+------------+----------------+----------------+-----------+---------+
+|  2 | BK-20261205-0002 | Arjun Mehta  | Arjun Birthday | City Hall    | 2026-12-05 |  Rs. 70,000.00 |       Rs. 0.00 | COMPLETED | PAID    |
+|  3 | BK-20270213-0003 | Priya Sharma | Tech Summit    | City Hall    | 2027-02-13 |  Rs. 65,000.00 |       Rs. 0.00 | CANCELLED | UNPAID  |
+|  1 | BK-20270213-0001 | Priya Sharma | Priya Wedding  | Royal Garden | 2027-03-15 | Rs. 315,000.00 | Rs. 165,000.00 | BOOKED    | PARTIAL |
++----+------------------+--------------+----------------+--------------+------------+----------------+----------------+-----------+---------+
+
+Choose an option: 2
++----+------------------+--------------+---------------+--------------+------------+----------------+----------------+--------+---------+
+| No | Booking ID       | Customer     | Event         | Venue        | Date       | Total          | Balance        | Status | Payment |
++----+------------------+--------------+---------------+--------------+------------+----------------+----------------+--------+---------+
+|  1 | BK-20270213-0001 | Priya Sharma | Priya Wedding | Royal Garden | 2027-03-15 | Rs. 315,000.00 | Rs. 165,000.00 | BOOKED | PARTIAL |
++----+------------------+--------------+---------------+--------------+------------+----------------+----------------+--------+---------+
+
+Choose an option: 3
++----+------------------+-------------+----------------+-----------+------------+---------------+----------+-----------+---------+
+| No | Booking ID       | Customer    | Event          | Venue     | Date       | Total         | Balance  | Status    | Payment |
++----+------------------+-------------+----------------+-----------+------------+---------------+----------+-----------+---------+
+|  2 | BK-20261205-0002 | Arjun Mehta | Arjun Birthday | City Hall | 2026-12-05 | Rs. 70,000.00 | Rs. 0.00 | COMPLETED | PAID    |
++----+------------------+-------------+----------------+-----------+------------+---------------+----------+-----------+---------+
+
+Choose an option: 4
++----+--------------+----------+----------+----------------+
+| ID | Name         | Location | Capacity | Charge         |
++----+--------------+----------+----------+----------------+
+|  1 | Royal Garden | Pune     |      500 | Rs. 150,000.00 |
+|  2 | City Hall    | Mumbai   |      120 |  Rs. 50,000.00 |
++----+--------------+----------+----------+----------------+
+Venue ID: 1
++----+------------------+--------------+---------------+--------------+------------+----------------+----------------+--------+---------+
+| No | Booking ID       | Customer     | Event         | Venue        | Date       | Total          | Balance        | Status | Payment |
++----+------------------+--------------+---------------+--------------+------------+----------------+----------------+--------+---------+
+|  1 | BK-20270213-0001 | Priya Sharma | Priya Wedding | Royal Garden | 2027-03-15 | Rs. 315,000.00 | Rs. 165,000.00 | BOOKED | PARTIAL |
++----+------------------+--------------+---------------+--------------+------------+----------------+----------------+--------+---------+
+
+Choose an option: 5
++---------------------+--------------+----------+-------+-------------------------+
+| Service             | Category     | Bookings | Units | Value (before discount) |
++---------------------+--------------+----------+-------+-------------------------+
+| DJ and Sound        | Music and DJ |        2 |     2 |           Rs. 40,000.00 |
+| Standard Catering   | Catering     |        1 |     2 |          Rs. 150,000.00 |
+| Photography Package | Photography  |        1 |     1 |           Rs. 30,000.00 |
++---------------------+--------------+----------+-------+-------------------------+
+
+Choose an option: 6
+Total revenue received      : Rs. 220,000.00
+  of which cancelled events : Rs. 0.00
+
+Choose an option: 7
++----+------------------+--------------+---------------+--------------+------------+----------------+----------------+--------+---------+
+| No | Booking ID       | Customer     | Event         | Venue        | Date       | Total          | Balance        | Status | Payment |
++----+------------------+--------------+---------------+--------------+------------+----------------+----------------+--------+---------+
+|  1 | BK-20270213-0001 | Priya Sharma | Priya Wedding | Royal Garden | 2027-03-15 | Rs. 315,000.00 | Rs. 165,000.00 | BOOKED | PARTIAL |
++----+------------------+--------------+---------------+--------------+------------+----------------+----------------+--------+---------+
+Total pending: Rs. 165,000.00
+
+Choose an option: 0
+
+Choose an option: 0
